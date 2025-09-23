@@ -1,0 +1,11 @@
++ Harry
++ Ron
++ Hermione
+f Harry Ron
+f Ron Hermione
+u Harry Hermione
+u Harry Ron
+u Ron Harry
+s Harry Ron
+s Harry Hermione
+l

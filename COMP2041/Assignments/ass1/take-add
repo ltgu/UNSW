@@ -1,0 +1,144 @@
+#!/bin/dash
+
+script=$(basename "$0")
+prefix="./.take"
+
+# check arguments are valid and create .take directory if doesn't exist
+if [ "$#" != 4 ]
+then
+    echo "usage: take-add <assignment> <solution> <supplied> <marking>" 1>&2
+    exit 1
+fi
+
+assignment="$1"
+if ! echo "$assignment" | grep -qE '^[a-z][a-zA-Z0-9_]+$'
+then
+    echo "$script: invalid assignment: $assignment" 1>&2
+    exit 1
+fi
+
+if ! [ -d "$prefix" ]
+then
+    mkdir .take
+    echo "directory .take created"
+fi
+
+solution="$2"
+if ! echo "$solution" | grep -qE '^[-a-zA-Z0-9_./]+$'
+then
+    echo "$script: invalid solution: $solution" 1>&2
+    exit 1
+fi
+
+# check if supplied/marking exist
+supplied="$3"
+marking="$4"
+
+for file in "$@"
+do
+    if [ "$file" = "$assignment" ]
+    then
+        continue
+    elif ! [ -f "$file" ]
+    then
+        echo "$script: $file: No such file or directory" 1>&2
+        exit 1
+    fi
+done
+
+if [ -d "$prefix/$assignment" ]
+then
+    echo "$script: assignment $assignment already exists" 1>&2
+    exit 1
+fi
+
+# check that files are valid
+check_file() {
+    file=$1
+    type=$2
+    seen=$(mktemp)
+    line_number=0
+    while IFS="
+" read -r line
+    do
+        line_number=$((line_number + 1))
+        [ -z "$line" ] && continue
+        [ "${line#\#}" != "$line" ] && continue
+        column_count=$(printf %s "$line" | grep -o "|" | wc -l) 2>/dev/null
+
+        if { [ "$type" = "marking" ] && [ "$column_count" != 4 ]; } ||
+        { [ "$type" = "supplied" ] && [ "$column_count" != 3 ]; }
+        then
+            echo "$script: $file:$line_number: incorrect number of columns" 1>&2
+            exit 1
+        fi
+
+        label=$(printf %s "$line" | cut -d "|" -f 1) 2>/dev/null
+        if ! echo "$label" | grep -qE '^[a-z][a-zA-Z0-9_]+$'
+        then
+            echo "$script: $file:$line_number: invalid label" 1>&2
+            exit 1
+        fi
+
+        arguments=$(printf %s "$line" | cut -d "|" -f 2) 2>/dev/null
+        if ! echo "$arguments" | grep -qE '^[-a-zA-Z0-9_. ]*$'
+        then
+            echo "$script: $file:$line_number: invalid arguments" 1>&2
+            exit 1
+        fi
+
+        stdin=$(printf %s "$line" | cut -d "|" -f 3) 2>/dev/null
+        if ! printf %s "$stdin" | grep -qP '^([\x21-\x5B\x5D-\x7B\x7D-\x7E]|(\x5C\x6E))*$' &&
+        [ "$stdin" != "" ]
+        then
+            echo "$script: $file:$line_number: invalid stdin" 1>&2
+            exit 1
+        fi
+
+        options=$(printf %s "$line" | cut -d "|" -f 4) 2>/dev/null
+        if ! echo "$options" | grep -qE '^[bcdw]*$'
+        then
+            echo "$script: $file:$line_number: invalid options" 1>&2
+            exit 1
+        fi
+
+        if [ "$type" = "marking" ]
+        then
+            mark=$(printf %s "$line" | cut -d "|" -f 5)
+            if ! echo $((mark)) | grep -qE '^[0-9]+$'
+            then
+                echo "$script: $file:$line_number: invalid marks" 1>&2
+                exit 1
+            fi
+        fi
+
+        if grep -q "^$label$" "$seen"
+        then
+            echo "$script: $file:$line_number: repeated test label: $label" 1>&2
+            exit 1
+        fi
+
+        echo "$label" >> "$seen"
+
+    done < "$file"
+
+    rm "${seen:?}" || exit 1
+
+    return 0
+}
+
+check_file "$supplied" "supplied"
+check_file "$marking" "marking"
+
+# creating assignment and copying files
+
+mkdir "$prefix/$assignment"
+echo "assignment $assignment created"
+
+mkdir "$prefix/$assignment/_SOLUTION"
+cp -- "$solution" "$prefix/$assignment/_SOLUTION/"
+
+cp -- "$supplied" "$prefix/$assignment/_SUPPLIED"
+cp -- "$marking" "$prefix/$assignment/_MARKING"
+
+exit 0

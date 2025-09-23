@@ -1,0 +1,49 @@
+=== Testing for random input, size 10 ===
+
+=== Testing for sorted input, size 10 ===
+
+=== Testing for reversed input, size 10 ===
+
+=== Testing for random input, size 100 ===
+
+=== Testing for sorted input, size 100 ===
+
+=== Testing for reversed input, size 100 ===
+
+=== Testing for random input, size 1000 ===
+
+=== Testing for sorted input, size 1000 ===
+
+=== Testing for reversed input, size 1000 ===
+
+=== Testing for random input, size 2500 ===
+
+=== Testing for sorted input, size 2500 ===
+
+=== Testing for reversed input, size 2500 ===
+
+=== Testing for random input, size 5000 ===
+
+=== Testing for sorted input, size 5000 ===
+
+=== Testing for reversed input, size 5000 ===
+
+=== Testing for random input, size 10000 ===
+
+=== Testing for sorted input, size 10000 ===
+
+=== Testing for reversed input, size 10000 ===
+
+=== Testing for random input, size 20000 ===
+
+=== Testing for sorted input, size 20000 ===
+
+=== Testing for reversed input, size 20000 ===
+
+=== Testing for random input, size 30000 ===
+
+=== Testing for sorted input, size 30000 ===
+
+=== Testing for reversed input, size 30000 ===
+
+=== Testing for random input, size 50000 ===
