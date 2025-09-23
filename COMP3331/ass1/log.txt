@@ -1,6 +1,0 @@
-127.0.0.1 36790 M [31/Jul/2025:14:10:40 +1000] "GET http://www.example.com/ HTTP/1.1" 200 0
-127.0.0.1 36806 M [31/Jul/2025:14:10:43 +1000] "GET http://www.example.com/ HTTP/1.1" 200 0
-127.0.0.1 45894 - [31/Jul/2025:14:10:46 +1000] "HEAD http://www.github.com/ HTTP/1.1" 301 0
-127.0.0.1 45910 - [31/Jul/2025:14:10:49 +1000] "HEAD http://www.github.com/ HTTP/1.1" 301 0
-127.0.0.1 45924 - [31/Jul/2025:14:10:53 +1000] "POST http://httpbin.org/post HTTP/1.1" 200 0
-127.0.0.1 45346 - [31/Jul/2025:14:10:57 +1000] "POST http://httpbin.org/post HTTP/1.1" 200 0
