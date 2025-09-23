@@ -1,0 +1,5 @@
+COMP2521/Labs/lab09/organ_pipe filter=lfs diff=lfs merge=lfs -text
+COMP2521/Labs/lab09/test2 filter=lfs diff=lfs merge=lfs -text
+COMP2521/Labs/lab09/data/data_AL_10000000 filter=lfs diff=lfs merge=lfs -text
+COMP2521/Labs/lab09/test1 filter=lfs diff=lfs merge=lfs -text
+COMP2521/Labs/lab09/test* filter=lfs diff=lfs merge=lfs -text
